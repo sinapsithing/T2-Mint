@@ -48,3 +48,12 @@ jobs:
           cmp "$fixture/input/probe.txt" "$fixture/rebuilt/probe.txt"
           test -f "$fixture/rebuilt/perpetuum-dev/etc/perpetuum/dioe.json"
           test "$(sha256sum "$fixture/source.iso" | cut -d ' ' -f 1)" = "$digest"
+          candidate="$fixture/assembly/perpetuum-dioe-0.1-dev-amd64.iso"
+          candidate_digest=$(sha256sum "$candidate" | cut -d ' ' -f 1)
+          rc=0
+          python3 perpetuum/image-builder/verify_boot.py "$candidate" --expected-sha256 "$candidate_digest" > "$fixture/boot-report.json" || rc=$?
+          test "$rc" = 3
+          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert not r["efi_entry_present"] and not r["release_ready"]' "$fixture/boot-report.json"
+          rc=0
+          python3 perpetuum/image-builder/verify_boot.py "$candidate" --expected-sha256 invalid || rc=$?
+          test "$rc" = 2
