@@ -41,3 +41,10 @@ jobs:
           printf 'conflict' > "$fixture/work/rootfs/etc/perpetuum/dioe.json"
           if python3 perpetuum/image-builder/stage_overlay.py "$fixture/work/rootfs" --stage; then exit 1; fi
           test "$(cat "$fixture/work/rootfs/etc/perpetuum/dioe.json")" = conflict
+          mkdir "$fixture/assembly"
+          python3 perpetuum/image-builder/assemble_iso.py /tmp/dioe-image-build/dioe-image "$fixture/source.iso" "$digest" "$fixture/assembly" --assemble
+          xorriso -osirrox on -indev "$fixture/assembly/perpetuum-dioe-0.1-dev-amd64.iso" -extract /casper/filesystem.squashfs "$fixture/rebuilt.squashfs"
+          unsquashfs -processors 2 -d "$fixture/rebuilt" "$fixture/rebuilt.squashfs"
+          cmp "$fixture/input/probe.txt" "$fixture/rebuilt/probe.txt"
+          test -f "$fixture/rebuilt/perpetuum-dev/etc/perpetuum/dioe.json"
+          test "$(sha256sum "$fixture/source.iso" | cut -d ' ' -f 1)" = "$digest"
