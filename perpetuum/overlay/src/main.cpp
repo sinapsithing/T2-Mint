@@ -1,24 +1,48 @@
+#include <nlohmann/json.hpp>
+#include <fstream>
 #include <iostream>
-#include <string_view>
 #include <filesystem>
-#include <system_error>
-int main(int argc, char** argv) {
-    if (argc != 2) {
-        std::cerr << "usage: dioe-overlay plan|preflight\n";
-        return 2;
-    }
-    const std::string_view command{argv[1]};
-    if (command == "plan") {
-        std::cout << "mode=read-only\nphase=inventory\nphase=validate-manifest\nphase=stage-overlay\nphase=verify\n";
-        return 0;
-    }
-    if (command == "preflight") {
-        std::error_code ec;
-        const auto space = std::filesystem::space(".", ec);
-        if (ec) { std::cerr << ec.message() << '\n'; return 1; }
-        std::cout << "available_bytes=" << space.available << '\n';
-        return 0;
-    }
-    std::cerr << "unsupported command; no changes made\n";
-    return 2;
+#include <regex>
+#include <set>
+#include <sys/utsname.h>
+using json=nlohmann::json;
+static void require(bool ok,const char* msg){if(!ok) throw std::runtime_error(msg);}
+static json load(const char* path){
+ std::ifstream f(path); require(bool(f),"cannot open manifest");
+ std::string s; char c; while(f.get(c)){require(s.size()<65536,"manifest too large");s+=c;}
+ std::vector<std::set<std::string>> keys;
+ auto j=json::parse(s,[&](int depth,json::parse_event_t e,json& v){
+ require(depth<16,"manifest too deep");
+ if(e==json::parse_event_t::object_start) keys.emplace_back();
+ if(e==json::parse_event_t::key) require(keys.back().insert(v.get<std::string>()).second,"duplicate key");
+ if(e==json::parse_event_t::object_end) keys.pop_back();
+ return true;});
+ require(j.is_object() && j.size()==6,"invalid manifest fields");
+ require(j.at("schema_version").is_number_integer() && j.at("schema_version")==1 && j.at("mode")=="read-only","unsupported manifest");
+ auto t=j.at("target");
+ require(t.is_object() && t.size()==3 && t.at("distribution")=="linuxmint" && t.at("version")=="22.3" && t.at("architecture")=="x86_64","unsupported target");
+ require(j.at("services").is_array() && j.at("services").empty() && j.at("configuration").is_array() && j.at("configuration").empty(),"services/configuration not supported");
+ auto p=j.at("packages"); require(p.is_array() && p.size()<=128,"invalid packages");
+ std::set<std::string> seen;
+ for(auto& x:p){require(x.is_string(),"package must be string");auto n=x.get<std::string>();require(n.size()<=128 && std::regex_match(n,std::regex("[a-z0-9][a-z0-9+.-]+")) && seen.insert(n).second,"invalid or duplicate package");}
+ return j;
+}
+static json inspect(){
+ struct utsname u{};require(uname(&u)==0,"uname failed");
+ std::ifstream f("/etc/os-release"); std::string line,id,version;
+ while(std::getline(f,line)){auto pos=line.find('=');if(pos==std::string::npos)continue;auto k=line.substr(0,pos),v=line.substr(pos+1);if(v.size()>=2 && v.front()=='"' && v.back()=='"')v=v.substr(1,v.size()-2);if(k=="ID")id=v;if(k=="VERSION_ID")version=v;}
+ return {{"distribution",id},{"version",version},{"architecture",u.machine},{"kernel",u.release},{"available_bytes",std::filesystem::space(".").available}};
+}
+int main(int argc,char** argv){
+ try{
+ require(argc>=2,"usage: dioe-overlay inspect | validate|plan|preflight MANIFEST");
+ std::string cmd=argv[1];
+ if(cmd=="inspect" && argc==2){std::cout<<inspect().dump(2)<<'\n';return 0;}
+ require(argc==3 && (cmd=="validate"||cmd=="plan"||cmd=="preflight"),"unsupported command");
+ auto j=load(argv[2]);
+ if(cmd=="validate"){std::cout<<"valid\n";return 0;}
+ if(cmd=="preflight"){auto h=inspect();auto t=j.at("target");bool ok=h["distribution"]==t["distribution"] && h["version"]==t["version"] && h["architecture"]==t["architecture"];h["compatible"]=ok;std::cout<<h.dump(2)<<'\n';return ok?0:3;}
+ json actions=json::array();for(auto& p:j["packages"])actions.push_back({{"action","install-package"},{"package",p}});
+ std::cout<<json({{"mode","read-only"},{"target",j["target"]},{"actions",actions},{"requires_preflight",true}}).dump(2)<<'\n';return 0;
+ }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 2;}
 }
