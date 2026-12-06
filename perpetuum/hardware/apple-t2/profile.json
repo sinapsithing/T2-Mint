@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "product_name": "MacBookPro16,1",
+  "architecture": "x86_64",
+  "expected_devices": [
+    {
+      "vendor": "0x1002",
+      "device": "0x7340",
+      "role": "discrete_gpu",
+      "expected_driver": "amdgpu"
+    }
+  ],
+  "required_manual_checks": [
+    "internal_display",
+    "keyboard",
+    "trackpad",
+    "wifi_connectivity",
+    "bluetooth",
+    "audio",
+    "suspend_resume",
+    "firmware_backup"
+  ],
+  "firmware_policy": "preserve_macos_and_use_upstream_t2_firmware_helper"
+}
