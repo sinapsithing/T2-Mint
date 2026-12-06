@@ -1,0 +1,14 @@
+name: Communication checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S perpetuum/communication -B /tmp/dioe-communication
+      - run: cmake --build /tmp/dioe-communication
+      - run: ctest --test-dir /tmp/dioe-communication --output-on-failure
