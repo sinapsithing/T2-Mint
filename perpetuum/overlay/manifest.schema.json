@@ -1,1 +1,59 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","additionalProperties":false,"required":["schema_version","mode","target","packages","services","configuration"],"properties":{"schema_version":{"const":1},"mode":{"const":"read-only"},"target":{"type":"object","additionalProperties":false,"required":["distribution","version","architecture"],"properties":{"distribution":{"const":"linuxmint"},"version":{"const":"22.3"},"architecture":{"const":"x86_64"}}},"packages":{"type":"array","maxItems":0},"services":{"type":"array","maxItems":0},"configuration":{"type":"array","maxItems":0}}}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "mode",
+    "target",
+    "packages",
+    "services",
+    "configuration"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "mode": {
+      "const": "read-only"
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "distribution",
+        "version",
+        "architecture"
+      ],
+      "properties": {
+        "distribution": {
+          "const": "linuxmint"
+        },
+        "version": {
+          "const": "22.3"
+        },
+        "architecture": {
+          "const": "x86_64"
+        }
+      }
+    },
+    "packages": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9+.-]+$",
+        "maxLength": 128
+      }
+    },
+    "services": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "configuration": {
+      "type": "array",
+      "maxItems": 0
+    }
+  }
+}
