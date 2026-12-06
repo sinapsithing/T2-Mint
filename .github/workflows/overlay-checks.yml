@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y nlohmann-json3-dev python3-jsonschema libssl-dev
+      - run: sudo apt-get update && sudo apt-get install -y nlohmann-json3-dev python3-jsonschema libssl-dev xorriso squashfs-tools
       - run: cmake -S perpetuum/overlay -B /tmp/dioe-build
       - run: cmake --build /tmp/dioe-build
       - run: ctest --test-dir /tmp/dioe-build --output-on-failure
@@ -18,3 +18,17 @@ jobs:
       - run: cmake -S perpetuum/image-builder -B /tmp/dioe-image-build
       - run: cmake --build /tmp/dioe-image-build
       - run: ctest --test-dir /tmp/dioe-image-build --output-on-failure
+
+      - name: RootFS extraction fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture=$(mktemp -d)
+          mkdir -p "$fixture/input" "$fixture/iso/casper" "$fixture/work"
+          printf 'dioe fixture\n' > "$fixture/input/probe.txt"
+          mksquashfs "$fixture/input" "$fixture/iso/casper/filesystem.squashfs" -noappend -processors 2
+          xorriso -as mkisofs -o "$fixture/source.iso" "$fixture/iso"
+          digest=$(sha256sum "$fixture/source.iso" | cut -d ' ' -f 1)
+          python3 perpetuum/image-builder/extract_rootfs.py /tmp/dioe-image-build/dioe-image "$fixture/source.iso" "$digest" "$fixture/work" --extract
+          cmp "$fixture/input/probe.txt" "$fixture/work/rootfs/probe.txt"
+          test "$(sha256sum "$fixture/source.iso" | cut -d ' ' -f 1)" = "$digest"
