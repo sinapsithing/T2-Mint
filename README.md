@@ -123,3 +123,14 @@ Follow [this guide](https://github.com/t2linux/T2-Debian-and-Ubuntu-Kernel?tab=r
 - @aunali1 - thanks for ArchLinux Kernel CI, the continuous support on discord and your continuous efforts.
 - @ppaulweber - thanks for keyboard and Macbook Air patches
 - @kevineinarsson - thanks for the audio settings
+
+
+## PERPETUUM DIOE downstream development
+
+This fork carries a downstream project to develop PERPETUUM DIOE while preserving the T2-Mint hardware enablement work above.
+
+- Project charter: [PROJECT.md](PROJECT.md)
+- Architecture: [docs/architecture/overview.md](docs/architecture/overview.md)
+- Hardware validation: [docs/hardware/macbookpro16-1.md](docs/hardware/macbookpro16-1.md)
+- Build contract: [docs/distribution/build-contract.md](docs/distribution/build-contract.md)
+- Roadmap: [project/roadmap.md](project/roadmap.md)
