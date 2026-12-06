@@ -32,3 +32,12 @@ jobs:
           python3 perpetuum/image-builder/extract_rootfs.py /tmp/dioe-image-build/dioe-image "$fixture/source.iso" "$digest" "$fixture/work" --extract
           cmp "$fixture/input/probe.txt" "$fixture/work/rootfs/probe.txt"
           test "$(sha256sum "$fixture/source.iso" | cut -d ' ' -f 1)" = "$digest"
+          python3 perpetuum/image-builder/stage_overlay.py "$fixture/work/rootfs"
+          test ! -e "$fixture/work/rootfs/etc/perpetuum/dioe.json"
+          python3 perpetuum/image-builder/stage_overlay.py "$fixture/work/rootfs" --stage
+          python3 perpetuum/image-builder/stage_overlay.py "$fixture/work/rootfs" --stage
+          test -f "$fixture/work/rootfs/etc/perpetuum/dioe.json"
+          cmp "$fixture/input/probe.txt" "$fixture/work/rootfs/probe.txt"
+          printf 'conflict' > "$fixture/work/rootfs/etc/perpetuum/dioe.json"
+          if python3 perpetuum/image-builder/stage_overlay.py "$fixture/work/rootfs" --stage; then exit 1; fi
+          test "$(cat "$fixture/work/rootfs/etc/perpetuum/dioe.json")" = conflict
