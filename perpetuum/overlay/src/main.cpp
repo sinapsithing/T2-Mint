@@ -5,6 +5,8 @@
 #include <regex>
 #include <set>
 #include <sys/utsname.h>
+#include <thread>
+#include <sstream>
 using json=nlohmann::json;
 static void require(bool ok,const char* msg){if(!ok) throw std::runtime_error(msg);}
 static json load(const char* path){
@@ -27,11 +29,32 @@ static json load(const char* path){
  for(auto& x:p){require(x.is_string(),"package must be string");auto n=x.get<std::string>();require(n.size()<=128 && std::regex_match(n,std::regex("[a-z0-9][a-z0-9+.-]+")) && seen.insert(n).second,"invalid or duplicate package");}
  return j;
 }
+static std::string read_line(const std::filesystem::path& p){
+ std::ifstream f(p);std::string s;std::getline(f,s);return s;
+}
+static json hardware(){
+ json h={{"logical_cpus",std::thread::hardware_concurrency()},{"memory_total_kib",nullptr},{"memory_available_kib",nullptr},{"pci_devices",json::array()},{"network_interfaces",json::array()}};
+ std::ifstream mem("/proc/meminfo");std::string line;
+ while(std::getline(mem,line)){std::istringstream in(line);std::string key;std::uint64_t value; if(in>>key>>value){if(key=="MemTotal:")h["memory_total_kib"]=value;if(key=="MemAvailable:")h["memory_available_kib"]=value;}}
+ std::error_code ec;
+ for(const auto& e:std::filesystem::directory_iterator("/sys/bus/pci/devices",ec)){
+ auto cls=read_line(e.path()/"class");
+ if(cls.starts_with("0x03")||cls.starts_with("0x02")){
+ std::error_code link_error;auto driver=std::filesystem::read_symlink(e.path()/"driver",link_error);
+ h["pci_devices"].push_back({{"address",e.path().filename().string()},{"class",cls},{"vendor",read_line(e.path()/"vendor")},{"device",read_line(e.path()/"device")},{"driver",link_error?std::string{}:driver.filename().string()}});
+ }}
+ ec.clear();
+ for(const auto& e:std::filesystem::directory_iterator("/sys/class/net",ec)){
+ h["network_interfaces"].push_back({{"name",e.path().filename().string()},{"state",read_line(e.path()/"operstate")}});
+ }
+ h["product_name"]=read_line("/sys/class/dmi/id/product_name");
+ return h;
+}
 static json inspect(){
  struct utsname u{};require(uname(&u)==0,"uname failed");
  std::ifstream f("/etc/os-release"); std::string line,id,version;
  while(std::getline(f,line)){auto pos=line.find('=');if(pos==std::string::npos)continue;auto k=line.substr(0,pos),v=line.substr(pos+1);if(v.size()>=2 && v.front()=='"' && v.back()=='"')v=v.substr(1,v.size()-2);if(k=="ID")id=v;if(k=="VERSION_ID")version=v;}
- return {{"distribution",id},{"version",version},{"architecture",u.machine},{"kernel",u.release},{"available_bytes",std::filesystem::space(".").available}};
+ return {{"distribution",id},{"version",version},{"architecture",u.machine},{"kernel",u.release},{"available_bytes",std::filesystem::space(".").available},{"hardware",hardware()}};
 }
 int main(int argc,char** argv){
  try{
