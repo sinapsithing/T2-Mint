@@ -1,0 +1,17 @@
+name: Overlay checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S perpetuum/overlay -B /tmp/dioe-build
+      - run: cmake --build /tmp/dioe-build
+      - run: ctest --test-dir /tmp/dioe-build --output-on-failure
+      - run: |
+          python3 -m pip install --user jsonschema
+          python3 -m jsonschema -i perpetuum/overlay/manifest.json perpetuum/overlay/manifest.schema.json
