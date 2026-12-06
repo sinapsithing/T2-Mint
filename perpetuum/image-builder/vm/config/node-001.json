@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "node_id": "node-001",
+  "cpu": 4,
+  "memory_mib": 6144,
+  "virtual_disk_gib": 120,
+  "min_free_gib": 40,
+  "warning_free_gib": 20,
+  "critical_free_gib": 10,
+  "ssh_port": 2222
+}
