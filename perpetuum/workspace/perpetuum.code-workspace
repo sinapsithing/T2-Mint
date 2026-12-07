@@ -1,0 +1,16 @@
+{
+  "folders": [
+    {
+      "path": "../communication"
+    },
+    {
+      "path": "../builder"
+    },
+    {
+      "path": "../image-builder"
+    }
+  ],
+  "settings": {
+    "cmake.configureOnOpen": false
+  }
+}

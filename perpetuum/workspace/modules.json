@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "layout": "in-tree bootstrap; external repositories not provisioned",
+  "modules": [
+    {
+      "id": "communication",
+      "path": "communication",
+      "dependencies": []
+    },
+    {
+      "id": "builder",
+      "path": "builder",
+      "dependencies": []
+    },
+    {
+      "id": "image-builder",
+      "path": "image-builder",
+      "dependencies": []
+    }
+  ]
+}
