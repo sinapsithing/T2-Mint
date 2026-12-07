@@ -1,0 +1,2 @@
+# Visible process scope discovery
+The native collector reads /proc/self/cgroup and /proc/self/mountinfo and accepts only a single unified membership and a single conventional cgroup2 mount with visible root /. Ambiguous, escaped or traversing membership paths are rejected. Discovery and collection are not atomic; process migration and mount changes can race. A visible root is not proof of initial namespace membership or complete ancestor visibility. All automatically collected samples remain untrusted for admission. No physical allocation or automatic budget publication.
