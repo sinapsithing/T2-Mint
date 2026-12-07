@@ -2,6 +2,9 @@
 import re
 from statistics_core import summarize
 from temporal import temporal_summary
+from anomaly import robust_anomalies
+from entropy import histogram_entropy
+from regime import classify_regime
 
 HOST = {"host_cpu_utilization_percent": 100, "host_memory_available_bytes": (1 << 64)-1,
         "filesystem_available_bytes": (1 << 64)-1, "affinity_cpus": (1 << 64)-1,
@@ -21,6 +24,9 @@ def metrics(rows, fields, stamps):
         values = [valid(row, key, limit) for row in rows]
         result[key] = summarize(values)
         result[key].update(temporal_summary(zip(stamps, values)))
+        result[key]['anomaly'] = robust_anomalies(values)
+        result[key]['entropy'] = histogram_entropy(values) if limit == 100 else None
+        result[key]['regime'] = classify_regime(zip(stamps, values)) if limit == 100 else None
     return result
 
 def summarize_records(records):

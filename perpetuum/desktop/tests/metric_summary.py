@@ -29,3 +29,12 @@ except ValueError:
     pass
 else:
     raise AssertionError("duplicate timestamps accepted")
+
+assert s["host"]["host_cpu_utilization_percent"]["regime"]["regime"] == "UNKNOWN"
+assert s["host"]["host_cpu_utilization_percent"]["entropy"]["count"] == 2
+assert s["host"]["host_memory_available_bytes"]["entropy"] is None
+assert s["gpu"][a]["gpu_busy_percent"]["anomaly"]["status"] == "insufficient"
+assert s["gpu"][a]["reported_vram_bytes"]["regime"] is None
+stable = summarize_records([record(50, [], i*1000000000) for i in range(5)])
+assert stable["host"]["host_cpu_utilization_percent"]["regime"]["regime"] == "STABLE"
+assert stable["host"]["host_cpu_utilization_percent"]["anomaly"]["status"] == "zero_mad"
