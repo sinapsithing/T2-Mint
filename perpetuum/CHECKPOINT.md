@@ -1,6 +1,6 @@
 # DIOE sequential build
-DIOE.007: all nine CI workflows passed on a73283b818c145ba27ffbe8ee5e06f97c0da0698.
-DIOE.008A: read-only Linux resource inventory and contract tests committed; CI pending.
-Next: effective cgroup limits and admission policy after resource CI passes.
-Limitations: no GPU, cgroup accounting, resource allocation, aggregate build integration or physical host operations.
-Rollback: revert DIOE.008A commit.
+DIOE.008A: all ten CI workflows passed on 43fc99de67278ac20f1ae8330a5e52cca901860f.
+DIOE.008B: visible cgroup v2 memory accounting prototype and synthetic tests committed; CI pending.
+Next: process and mount discovery, CPU quota and GPU inventory after CI passes.
+Limitations: explicit trusted paths, visible ancestors only, no allocation or physical host operations.
+Rollback: revert DIOE.008B commit.
