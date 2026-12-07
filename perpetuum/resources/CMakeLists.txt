@@ -24,3 +24,7 @@ add_test(NAME discovery_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_S
 add_executable(reconcile_test tests/reconcile.cpp)
 target_compile_features(reconcile_test PRIVATE cxx_std_20)
 add_test(NAME reconcile_contract COMMAND reconcile_test)
+add_executable(publication_test tests/publication.cpp)
+target_compile_features(publication_test PRIVATE cxx_std_20)
+target_link_libraries(publication_test PRIVATE Threads::Threads)
+add_test(NAME publication_contract COMMAND publication_test)

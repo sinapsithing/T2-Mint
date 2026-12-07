@@ -1,5 +1,7 @@
 #pragma once
 #include "policy.hpp"
+#include "../telemetry/reconcile.hpp"
+#include <limits>
 #include <mutex>
 #include <chrono>
 #include <map>
@@ -22,6 +24,24 @@ public:
         sequence_ = sequence;
         budget_.available = available;
         budget_.fresh = true;
+        expires_ = Clock::now() + ttl;
+        return true;
+    }
+    // Memory-only publication: invalidate other dimensions rather than renew stale data.
+    bool publish_memory(std::uint64_t sequence, const MemorySample& sample,
+                        Amount margin, std::chrono::milliseconds ttl) {
+        std::lock_guard lock(mutex_);
+        if(sequence <= sequence_ || ttl <= std::chrono::milliseconds::zero() ||
+           ttl > std::chrono::hours(1)) return false;
+        auto extra = new_memory_budget(sample, budget_.reserved[1], margin);
+        budget_.available = {};
+        if(extra) {
+            const auto reserved = budget_.reserved[1];
+            budget_.available[1] = reserved + std::min(*extra,
+                std::numeric_limits<Amount>::max() - reserved);
+        }
+        sequence_ = sequence;
+        budget_.fresh = extra.has_value();
         expires_ = Clock::now() + ttl;
         return true;
     }
