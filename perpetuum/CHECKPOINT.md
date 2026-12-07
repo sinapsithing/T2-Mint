@@ -1,5 +1,5 @@
 # DIOE sequential build
-DIOE.008F2: all ten CI workflows passed on 2749334707cdb11c659604c68aa656d7966053dd.
-DIOE.008F3: host PSI parser, collector and advisory per-metric classification committed; CI pending.
-Next: workload profiling and timestamped pressure history.
+DIOE.008F3: all ten CI workflows passed on f3b8d89fe0d7e7a9470854c35df5d88133bc0268.
+DIOE.008F4: fixed-category workload usage profiles committed; CI pending.
+Next: advisory dynamic cache resizing policy.
 No physical allocation or local synchronization claimed.
