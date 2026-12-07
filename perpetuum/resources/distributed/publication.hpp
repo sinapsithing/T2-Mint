@@ -1,6 +1,7 @@
 #pragma once
 #include "descriptor.hpp"
 #include <map>
+#include <vector>
 #include <type_traits>
 #include <utility>
 #include <chrono>
@@ -37,6 +38,26 @@ public:
                         static_cast<U>(it->second.received.time_since_epoch().count());
         if(elapsed>=static_cast<U>(ttl_.count())) return std::nullopt;
         return it->second.descriptor;
+    }
+    // Advisory candidates in deterministic ID order, never reservations.
+    std::vector<NodeResourceDescriptor> match(const Request& request,Time now) const {
+        std::vector<NodeResourceDescriptor> result;
+        bool any=false;
+        for(auto amount:request) if(amount) any=true;
+        if(!any) return result;
+        for(const auto& [id,entry]:entries_) {
+            auto d=lookup(id,now);
+            if(!d) continue;
+            bool fits=true;
+            for(std::size_t i=0;i<request.size();++i) {
+                if(request[i] && (!d->available[i] || *d->available[i]<request[i])) {
+                    fits=false;
+                    break;
+                }
+            }
+            if(fits) result.push_back(std::move(*d));
+        }
+        return result;
     }
 private:
     struct Entry { NodeResourceDescriptor descriptor; Time received; };
