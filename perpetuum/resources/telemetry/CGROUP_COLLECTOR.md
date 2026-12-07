@@ -1,0 +1,2 @@
+# Visible cgroup memory collector
+Read-only C++20 collection from explicit trusted root and group paths. Minimum finite ancestor headroom, saturated at zero. Missing or malformed metrics and all-unlimited hierarchies return unknown. Root metrics may be absent on real Linux; hidden ancestors and namespace scope remain unresolved. Paths and metrics may change during reads; no atomic kernel snapshot or hostile-path protection. Combined host/cgroup sample remains untrusted for admission. Automatic path discovery and budget publication are not wired.
