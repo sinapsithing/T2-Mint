@@ -1,6 +1,6 @@
 # DIOE sequential build
-DIOE.008C: all ten CI workflows passed on 5ed5c5765cf7f6e9e2cf0832a43b8b0043d10a2b.
-DIOE.008D: pure advisory C++20 admission policy and boundary tests committed; CI pending.
-Next: automatic cgroup discovery and CPU quota, then synchronized reservation ledger.
-Limitations: no actual allocation, freshness enforcement, live budget wiring or physical host operations.
-Rollback: revert DIOE.008D commit.
+DIOE.008D: all ten CI workflows passed on 91e61171fc4b4791ecefda2e0904c69c63663a9f.
+DIOE.008E1: synchronized in-memory logical reservation ledger and concurrency test committed; CI pending.
+Next: measured budget refresh, cgroup discovery and CPU quota before live admission.
+Limitations: no expiry, persistence, authentication, physical allocation or host changes.
+Rollback: revert DIOE.008E1 commit.

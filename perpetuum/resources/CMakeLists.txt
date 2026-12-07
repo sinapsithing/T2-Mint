@@ -11,3 +11,8 @@ add_test(NAME gpu_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_
 add_executable(admission_test tests/admission.cpp)
 target_compile_features(admission_test PRIVATE cxx_std_20)
 add_test(NAME admission_contract COMMAND admission_test)
+find_package(Threads REQUIRED)
+add_executable(reservations_test tests/reservations.cpp)
+target_compile_features(reservations_test PRIVATE cxx_std_20)
+target_link_libraries(reservations_test PRIVATE Threads::Threads)
+add_test(NAME reservations_contract COMMAND reservations_test)
