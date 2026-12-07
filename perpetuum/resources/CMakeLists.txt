@@ -78,3 +78,4 @@ add_test(NAME distributed_integration_contract COMMAND distributed_integration_t
 add_executable(cpu_sample_test tests/cpu_sample.cpp)
 target_compile_features(cpu_sample_test PRIVATE cxx_std_20)
 add_test(NAME cpu_sample_contract COMMAND cpu_sample_test)
+add_test(NAME thermal_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/thermal.py)

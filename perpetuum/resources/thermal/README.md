@@ -1,0 +1,2 @@
+# Thermal inventory
+Read Linux hwmon tempN_input values in millidegrees Celsius with optional driver names and labels. Missing root returns null, empty inventory returns an empty list. Malformed readings return null. Sensor IDs are local enumeration names, not persistent hardware identities. The accepted numeric range is a sanity bound, not a safety threshold. Unreadable individual directories may be omitted. No thermal-zone collection, sensor classification, fan control, thermal policy or desktop integration in this slice.
