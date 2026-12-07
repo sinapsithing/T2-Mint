@@ -2,7 +2,7 @@ import sys
 import tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "thermal"))
-from thermal import discover_thermal
+from thermal import discover_thermal, discover_zones
 with tempfile.TemporaryDirectory() as directory:
     root = Path(directory)
     assert discover_thermal(root) == []
@@ -21,3 +21,13 @@ with tempfile.TemporaryDirectory() as directory:
     assert [s["temperature_millicelsius"] for s in sensors] == [42000, -1000, None, None]
     assert sensors[0]["label"] == "Package id 0"
     assert sensors[0]["driver_name"] == "coretemp"
+    assert discover_zones(root) == []
+    assert discover_zones(root / "missing") is None
+    zone = root / "thermal_zone0"
+    zone.mkdir()
+    (zone / "temp").write_text("51000")
+    (zone / "type").write_text("cpu")
+    assert discover_zones(root) == [{"device": "thermal_zone0", "type": "cpu",
+                                     "temperature_millicelsius": 51000}]
+    (zone / "temp").write_text("invalid")
+    assert discover_zones(root)[0]["temperature_millicelsius"] is None

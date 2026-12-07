@@ -5,8 +5,10 @@ import subprocess
 import sys
 from pathlib import Path
 from discovery import discover
+from thermal import discover_thermal, discover_zones
 
-def snapshot(binary, root):
+def snapshot(binary, root, hwmon_root=Path('/sys/class/hwmon'),
+             zone_root=Path('/sys/class/thermal')):
     host = None
     gpu = None
     try:
@@ -22,6 +24,8 @@ def snapshot(binary, root):
     except (OSError, UnicodeError, RuntimeError):
         pass
     return {"schema": 1, "host": host, "gpu": gpu,
+            "thermal": {"hwmon": discover_thermal(hwmon_root),
+                        "zones": discover_zones(zone_root)},
             "allocation_authorized": False}
 
 if __name__ == "__main__":
