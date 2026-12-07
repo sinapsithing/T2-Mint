@@ -1,0 +1,3 @@
+# Persistent history segment v1
+
+The codec uses an ASCII version header, lowercase SHA-256 digest and canonical JSON payload. Maximum 256 records and 16 MiB payload. Strictly increasing uint64 monotonic timestamps apply within a single sampling session, not across boots. Snapshot envelope requires schema 1 and allocation_authorized false. Decode rejects checksum mismatch, duplicate keys and noncanonical encodings. SHA-256 detects corruption but does not authenticate a writer. Nested metric semantics are not validated. Encoding may allocate temporary memory before enforcing the byte limit. No filesystem writes, fsync, retention, recovery or CLI integration in this stage.

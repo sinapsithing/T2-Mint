@@ -1,6 +1,5 @@
 # DIOE sequential build
-DIOE.009B3C4B: all ten CI workflows passed on 2350945c776db06ae6d0d7cdc55479ba75897b61.
-DIOE.009B3C4C: all ten CI workflows passed on 65805fb284fc962f9b271fae6659dc1ac22d1eb0.
-DIOE.009B3C4D: statistical fusion integrated into historical summaries; CI pending.
-Next: 009B3D1 persistent history format and validation.
+DIOE.009B3C4D: all ten CI workflows passed on 0610a69a261af7895b3b7b4f7ada9aa4e70a4b01.
+DIOE.009B3D1: versioned bounded history segment codec and tests committed; CI pending.
+Next: 009B3D2 atomic segment persistence.
 No physical allocation, graphical boot or local synchronization claimed.
