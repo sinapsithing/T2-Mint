@@ -1,5 +1,5 @@
 # DIOE sequential build
-DIOE.009B3C4D: all ten CI workflows passed on 0610a69a261af7895b3b7b4f7ada9aa4e70a4b01.
-DIOE.009B3D1: versioned bounded history segment codec and tests committed; CI pending.
-Next: 009B3D2 atomic segment persistence.
+DIOE.009B3D1: all ten CI workflows passed on c7d6782af243e4f45f50efa7f32d0e4076c0fa7b.
+DIOE.009B3D2: atomic no-replace segment persistence and tests committed; CI pending.
+Next: 009B3D3 rotation and retention planning.
 No physical allocation, graphical boot or local synchronization claimed.
