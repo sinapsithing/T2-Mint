@@ -41,6 +41,11 @@
       "id": "resources",
       "path": "resources",
       "dependencies": []
+    },
+    {
+      "id": "desktop",
+      "path": "desktop",
+      "dependencies": []
     }
   ]
 }

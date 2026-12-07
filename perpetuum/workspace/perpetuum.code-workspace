@@ -23,6 +23,9 @@
     },
     {
       "path": "../resources"
+    },
+    {
+      "path": "../desktop"
     }
   ],
   "settings": {
