@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(dioe_resources LANGUAGES CXX)
+add_executable(dioe-resources src/inventory.cpp)
+target_compile_features(dioe-resources PRIVATE cxx_std_20)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+enable_testing()
+add_test(NAME resources_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/inventory.py $<TARGET_FILE:dioe-resources>)
+install(TARGETS dioe-resources RUNTIME DESTINATION bin)
