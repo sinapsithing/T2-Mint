@@ -13,6 +13,17 @@ def read_hex(path):
         pass
     return None
 
+def read_uint(path, maximum=(1 << 64) - 1):
+    try:
+        raw = path.read_text().strip()
+        if raw.isascii() and raw.isdecimal() and len(raw) <= 20:
+            value = int(raw)
+            if value <= maximum:
+                return value
+    except (OSError, UnicodeError):
+        pass
+    return None
+
 def discover(root):
     devices = []
     for path in sorted(root.iterdir()):
@@ -23,13 +34,12 @@ def discover(root):
             continue
         vendor = read_hex(path / "vendor")
         driver = path / "driver"
-        vram = None
-        try:
-            raw = (path / "mem_info_vram_total").read_text().strip()
-            if raw.isascii() and raw.isdecimal() and len(raw) <= 20:
-                vram = int(raw)
-        except OSError:
-            pass
+        vram = read_uint(path / "mem_info_vram_total")
+        used = read_uint(path / "mem_info_vram_used")
+        available = None
+        if vram is not None and used is not None and used <= vram:
+            available = vram - used
+        busy = read_uint(path / "gpu_busy_percent", 100)
         devices.append({
             "pci_address": path.name,
             "vendor_id": vendor,
@@ -38,6 +48,9 @@ def discover(root):
                        0x1af4: "Virtio", 0x1234: "QEMU/Bochs"}.get(vendor, "unknown"),
             "driver": driver.resolve().name if driver.is_symlink() and driver.exists() else None,
             "reported_vram_bytes": vram,
+            "reported_vram_used_bytes": used,
+            "derived_vram_available_bytes": available,
+            "gpu_busy_percent": busy,
             "compute_ready": None,
         })
     return {"schema": 1, "devices": devices, "allocation_authorized": False}
