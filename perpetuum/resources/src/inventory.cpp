@@ -1,3 +1,4 @@
+#include "../telemetry/hardware.hpp"
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -37,17 +38,13 @@ void emit(std::optional<U> n) {
 }
 int main(int argc,char** argv) {
     if(argc>2) return 2;
-    std::error_code ec;
-    auto space=std::filesystem::space(argc==2?argv[1]:".",ec);
-    if(ec || space.available==std::uintmax_t(-1)) return 3;
-    cpu_set_t cpus;
-    CPU_ZERO(&cpus);
-    std::optional<U> cpu;
-    if(sched_getaffinity(0,sizeof cpus,&cpus)==0) cpu=CPU_COUNT(&cpus);
+    auto space=dioe::resources::filesystem_available(argc==2?argv[1]:".");
+    if(!space) return 3;
+    auto cpu=dioe::resources::affinity_cpu_count();
     std::cout << "{\"schema\":1,\"affinity_cpus\":";
     emit(cpu);
     std::cout << ",\"host_memory_available_bytes\":";
     emit(available_memory());
-    std::cout << ",\"filesystem_available_bytes\":" << space.available
+    std::cout << ",\"filesystem_available_bytes\":" << *space
               << ",\"cgroup_effective_limits\":null,\"allocation_authorized\":false}\n";
 }
