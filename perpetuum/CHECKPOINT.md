@@ -1,6 +1,6 @@
 # DIOE sequential build
-DIOE.008B: all ten CI workflows passed on fb672aa5883c8eae7ae39754bf59471fad16da8c.
-DIOE.008C: PCI display inventory and synthetic GPU tests committed; CI pending.
-Next: automatic cgroup discovery and CPU quota, then resource admission.
-Limitations: no actual GPU compute validation, free VRAM, allocation, or physical host operations.
-Rollback: revert DIOE.008C commit.
+DIOE.008C: all ten CI workflows passed on 5ed5c5765cf7f6e9e2cf0832a43b8b0043d10a2b.
+DIOE.008D: pure advisory C++20 admission policy and boundary tests committed; CI pending.
+Next: automatic cgroup discovery and CPU quota, then synchronized reservation ledger.
+Limitations: no actual allocation, freshness enforcement, live budget wiring or physical host operations.
+Rollback: revert DIOE.008D commit.

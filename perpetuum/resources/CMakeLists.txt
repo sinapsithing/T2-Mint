@@ -8,3 +8,6 @@ add_test(NAME resources_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_S
 install(TARGETS dioe-resources RUNTIME DESTINATION bin)
 add_test(NAME cgroups_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/cgroups.py)
 add_test(NAME gpu_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/gpu.py)
+add_executable(admission_test tests/admission.cpp)
+target_compile_features(admission_test PRIVATE cxx_std_20)
+add_test(NAME admission_contract COMMAND admission_test)
