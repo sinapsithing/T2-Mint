@@ -8,7 +8,7 @@ int main() {
     if(!::mkdtemp(dir)) return 1;
     auto p=std::filesystem::path(dir)/"state.wal";
     try {
-        { dioe::Store s(p); s.put("a","first"); s.put("a","second"); s.put("b",""); 
+        { dioe::Store s(p); s.put("a","first"); s.put("a","second"); s.put("b","");
           bool locked=false; try { dioe::Store other(p); } catch(const std::runtime_error&) { locked=true; }
           if(!locked) return 2; }
         { dioe::Store s(p); if(s.get("a")!="second" || s.get("b")!="" || s.get("missing")) return 3; }
