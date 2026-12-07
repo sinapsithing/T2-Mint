@@ -21,6 +21,11 @@
       "id": "state",
       "path": "state",
       "dependencies": []
+    },
+    {
+      "id": "intelligence",
+      "path": "intelligence",
+      "dependencies": []
     }
   ]
 }
