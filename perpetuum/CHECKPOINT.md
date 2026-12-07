@@ -1,5 +1,5 @@
 # DIOE sequential build
-DIOE.008E3A: all ten CI workflows passed on 809629c042209c9e90ec81b5524601e893145723.
-DIOE.008E3B integration: services and resources added to aggregate CMake, development manifest and workspace; CI pending.
-Next: trusted telemetry reconciliation and predictive resource prototype.
-No boot, hardware certification, live allocation or local Mac synchronization claimed.
+DIOE.008E3B integration: all ten CI workflows passed on 27fa36125f7e46c78d7351873f6cbebaf39de847.
+DIOE.008E3C: conservative incremental memory headroom reconciliation and boundary tests committed; CI pending.
+Next: trusted scope and atomic budget publication, then predictive resource prototype.
+No live allocation, boot certification or local Mac synchronization claimed.
