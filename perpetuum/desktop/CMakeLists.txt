@@ -29,3 +29,4 @@ add_test(NAME desktop_snapshot_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CU
 install(PROGRAMS observatory/snapshot.py DESTINATION bin RENAME dioe-snapshot)
 install(FILES ../resources/gpu/discovery.py DESTINATION bin)
 install(FILES ../resources/thermal/thermal.py DESTINATION bin)
+add_test(NAME desktop_history_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/history.py)

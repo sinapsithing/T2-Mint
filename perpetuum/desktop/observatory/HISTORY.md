@@ -1,0 +1,2 @@
+# Snapshot history
+Single-owner in-memory FIFO ring, default 256 records, maximum 4096. Each accepted snapshot is serialized to an independent JSON string capped at 65536 ASCII characters. Strictly increasing caller-provided monotonic nanoseconds, no NaN or allocation authority. Oldest record is overwritten at capacity. No background sampling, persistence, synchronization, deep schema validation or trusted timestamp attestation. Serialization itself is not bounded before the size check; use trusted local snapshots only.
