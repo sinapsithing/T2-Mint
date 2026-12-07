@@ -1,0 +1,2 @@
+# Self discovery
+Read-only prototype accepts only a single standard cgroup2 mount at /sys/fs/cgroup with mount root /. Other layouts are unknown. Reads visible ancestor cpu.max ratios in integer millicores, rounded down. Missing or malformed metrics yield null; all unlimited also yields null. Real hierarchy roots may omit cpu.max, so this intentionally conservative prototype may report unknown on ordinary hosts. Namespace-hidden ancestors, affinity, CPU contention and measurement races are not resolved. No live budget publication or allocation authorization.
