@@ -31,5 +31,31 @@ case "${1:-status}" in
      -m 6144 -smp 4 -cdrom "$ISO" -boot d \
      -nic none -vga std -display cocoa -no-reboot
    ;;
- *) fail "Usage: $0 status|init|live" ;;
+ install|start)
+   command -v qemu-system-x86_64 >/dev/null || fail "Install QEMU first"
+   command -v qemu-img >/dev/null || fail "Install QEMU first"
+   [ "$(sysctl -n kern.hv_support)" = 1 ] || fail "HVF unavailable"
+   [ -f "$DISK" ] && [ ! -L "$DISK" ] || fail "Initialize a regular QCOW2 disk first"
+   free_kib=$(df -Pk "$VM" | awk 'NR==2 {print $4}')
+   [ "$free_kib" -ge 41943040 ] || fail "Storage gate: requires 40 GiB free"
+   mkdir "$VM/.run-lock" || fail "VM already locked; inspect before manual recovery"
+   trap 'rmdir "$VM/.run-lock"' EXIT
+   qemu-img info --output=json "$DISK" | python3 -c 'import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get("format")=="qcow2" and not d.get("backing-filename") and not d.get("format-specific",{}).get("data",{}).get("data-file") else 2)'
+   args=(-machine q35,accel=hvf -cpu host -m 6144 -smp 4
+         -drive "file=$DISK,format=qcow2,if=virtio,discard=unmap"
+         -nic "user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:2222-:22"
+         -vga std -display cocoa -no-reboot)
+   if [ "$1" = install ]; then
+     [ "${DIOE_CONFIRM_INSTALL:-}" = YES ] || fail "Set DIOE_CONFIRM_INSTALL=YES to attach writable disk to installer"
+     [ -f "$ISO" ] || fail "ISO missing"
+     [ -n "${DIOE_ISO_SHA256:-}" ] || fail "Set trusted ISO digest"
+     actual=$(shasum -a 256 "$ISO" | awk '{print $1}')
+     [ "$actual" = "$DIOE_ISO_SHA256" ] || fail "ISO checksum mismatch"
+     args+=(-cdrom "$ISO" -boot d)
+   else
+     args+=(-boot c)
+   fi
+   qemu-system-x86_64 "${args[@]}"
+   ;;
+ *) fail "Usage: $0 status|init|live|install|start" ;;
 esac
