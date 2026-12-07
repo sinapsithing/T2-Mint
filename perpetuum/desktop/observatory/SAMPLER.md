@@ -1,0 +1,2 @@
+# Finite sampling
+dioe-history --count 10 --interval-ms 1000 collects up to 256 snapshots with a 100..10000 ms delay between collection attempts. Timestamps are monotonic completion times. Collection latency adds to the interval; no fixed-rate guarantee or catch-up burst. Rejected snapshots are counted. The CLI emits JSON at session end. No daemon, persistence, wall-clock deadline, or allocation authority. Collector exceptions terminate the session; sysfs reads have no independent timeout.
