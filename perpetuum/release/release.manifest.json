@@ -8,7 +8,9 @@
     "state",
     "intelligence",
     "overlay",
-    "image-builder"
+    "image-builder",
+    "services",
+    "resources"
   ],
   "ai_required": false,
   "boot_verified": false,

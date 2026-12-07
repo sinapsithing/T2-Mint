@@ -26,6 +26,21 @@
       "id": "intelligence",
       "path": "intelligence",
       "dependencies": []
+    },
+    {
+      "id": "overlay",
+      "path": "overlay",
+      "dependencies": []
+    },
+    {
+      "id": "services",
+      "path": "services",
+      "dependencies": []
+    },
+    {
+      "id": "resources",
+      "path": "resources",
+      "dependencies": []
     }
   ]
 }

@@ -1,5 +1,5 @@
 # DIOE sequential build
-DIOE.008E2: all ten CI workflows passed on 056594641d17c5e8d7df6e9c1d951b167bc1e803.
-DIOE.008E3A: conservative self cgroup discovery and visible CPU quota tests committed; CI pending.
-Next: root metric semantics and trusted telemetry reconciliation before budget publication.
-Limitations: standard mount only, unknown hidden ancestors, no physical allocation or host changes.
+DIOE.008E3A: all ten CI workflows passed on 809629c042209c9e90ec81b5524601e893145723.
+DIOE.008E3B integration: services and resources added to aggregate CMake, development manifest and workspace; CI pending.
+Next: trusted telemetry reconciliation and predictive resource prototype.
+No boot, hardware certification, live allocation or local Mac synchronization claimed.

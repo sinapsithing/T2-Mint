@@ -4,7 +4,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 manifest = json.loads((root / "release/release.manifest.json").read_text())
-expected = {"communication", "builder", "state", "intelligence", "overlay", "image-builder"}
+expected = {"communication", "builder", "state", "intelligence", "overlay", "image-builder", "services", "resources"}
 modules = manifest["modules"]
 if manifest["schema"] != 1 or manifest["channel"] != "development":
     raise SystemExit("Invalid development manifest")
