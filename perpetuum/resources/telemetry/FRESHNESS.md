@@ -1,0 +1,2 @@
+# Measurement-time publication
+The timed API uses a same-process steady_clock measurement timestamp. Reject future and expired samples, non-increasing sequence and invalid TTL. Expiry is anchored to measurement, not receipt. Rejection leaves prior state unchanged. This API does not authenticate timestamps or establish scope; legacy receipt-based APIs remain available to trusted callers. No live collector or physical allocation yet.

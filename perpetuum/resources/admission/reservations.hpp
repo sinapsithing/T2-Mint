@@ -45,6 +45,27 @@ public:
         expires_ = Clock::now() + ttl;
         return true;
     }
+    // Same-process monotonic measurement time, not a remote timestamp.
+    bool publish_timed_memory(std::uint64_t sequence, const MemorySample& sample,
+                              Amount margin, Clock::time_point measured,
+                              std::chrono::milliseconds ttl) {
+        std::lock_guard lock(mutex_);
+        const auto now = Clock::now();
+        if(sequence <= sequence_ || ttl <= std::chrono::milliseconds::zero() ||
+           ttl > std::chrono::hours(1) || measured > now ||
+           measured <= now - ttl) return false;
+        auto extra = new_memory_budget(sample, budget_.reserved[1], margin);
+        budget_.available = {};
+        if(extra) {
+            const auto reserved = budget_.reserved[1];
+            budget_.available[1] = reserved + std::min(*extra,
+                std::numeric_limits<Amount>::max() - reserved);
+        }
+        sequence_ = sequence;
+        budget_.fresh = extra.has_value();
+        expires_ = measured + ttl;
+        return true;
+    }
     Decision reserve(const std::string& id, const Request& request) {
         std::lock_guard lock(mutex_);
         if(id.empty() || id.size()>128 || entries_.contains(id) || entries_.size()>=4096)
