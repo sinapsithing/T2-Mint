@@ -1,0 +1,2 @@
+# Read-only observatory
+dioe-observatory emits a versioned JSON snapshot using existing host memory and PSI collectors. PSI some avg10 is stall pressure percentage, not CPU utilization. Missing data is null, distinct from zero. Reads are not simultaneous. Host memory is not a trusted allocation budget. No GPU or disk telemetry, history, graphical widget, service control or allocation authority is implemented in this slice.
