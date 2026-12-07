@@ -1,7 +1,6 @@
 # DIOE sequential build
-Package 06: aggregate CMake build, integration CI and development release manifest committed; CI pending.
-Parent: a15d610aedd4c30486dc391326d35600e3688591
-Package 05: all seven CI workflows passed on parent.
-Next: verify aggregate CI and repair failures before closing the six-package prototype cycle.
-Limitations: no actual ISO boot, hardware certification, service integration, inference or production release. No physical host operations.
-Rollback: revert package 06 commit.
+First six-package prototype cycle: all eight CI workflows passed on 77439233d8a57b7534f5287c074cd8d661dfe8ff.
+DIOE.007: lifecycle supervisor executable, opt-in hardened systemd unit and process contract test committed; CI pending.
+Next: Resource Engine after service CI passes.
+Limitations: no actual systemd deployment, worker orchestration, guest boot or hardware certification. No physical host operations.
+Rollback: revert DIOE.007 commit.

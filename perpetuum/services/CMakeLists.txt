@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(dioe_services LANGUAGES CXX)
+add_executable(dioe-supervisor src/supervisor.cpp)
+target_compile_features(dioe-supervisor PRIVATE cxx_std_20)
+install(TARGETS dioe-supervisor RUNTIME DESTINATION bin)
+enable_testing()
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_test(NAME supervisor_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/supervisor.py $<TARGET_FILE:dioe-supervisor>)
