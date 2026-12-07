@@ -20,3 +20,7 @@ target_compile_features(desktop_observatory_test PRIVATE cxx_std_20)
 add_test(NAME desktop_observatory_contract COMMAND desktop_observatory_test)
 add_test(NAME desktop_observatory_live COMMAND dioe-observatory)
 install(TARGETS dioe-observatory RUNTIME DESTINATION bin)
+
+find_package(Threads REQUIRED)
+target_link_libraries(dioe-observatory PRIVATE Threads::Threads)
+target_link_libraries(desktop_observatory_test PRIVATE Threads::Threads)
