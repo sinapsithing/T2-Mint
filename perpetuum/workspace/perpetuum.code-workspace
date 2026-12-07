@@ -8,6 +8,9 @@
     },
     {
       "path": "../image-builder"
+    },
+    {
+      "path": "../state"
     }
   ],
   "settings": {

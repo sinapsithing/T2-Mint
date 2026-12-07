@@ -16,6 +16,11 @@
       "id": "image-builder",
       "path": "image-builder",
       "dependencies": []
+    },
+    {
+      "id": "state",
+      "path": "state",
+      "dependencies": []
     }
   ]
 }

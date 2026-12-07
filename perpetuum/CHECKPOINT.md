@@ -1,7 +1,7 @@
 # DIOE sequential build
-Package 03: DAG planner and multi-root workspace bootstrap committed; CI pending.
-Parent: cfa2ca379b7e0958422fb99d95880802b5428657
-Previous package 02: all four CI workflows passed.
-Next: package 04 StateDB, WAL & Recovery only after CI passes.
-Limitations: no external repositories provisioned, no process execution, no macOS runtime test.
-Rollback: revert package 03 commit.
+Package 04: StateDB single-record WAL, replay and fail-closed recovery prototype committed; CI pending.
+Parent: 42ccc2ba551a7f2313c70408f2655c007a4d3320
+Package 03: Builder, Static, Virtual node, Communication and Overlay checks all passed on parent.
+Next: package 05 Intelligence Runtime & Model Registry only after all required CI passes.
+Limitations: no automatic tail repair, snapshots, multi-key transactions, parent directory fsync or crash-injection testing. No physical host operations.
+Rollback: revert package 04 commit.
