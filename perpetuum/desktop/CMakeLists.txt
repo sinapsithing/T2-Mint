@@ -37,3 +37,4 @@ add_test(NAME desktop_statistics_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_
 add_test(NAME desktop_metric_summary_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/metric_summary.py)
 install(FILES observatory/statistics_core.py observatory/metric_summary.py DESTINATION bin)
 add_test(NAME desktop_temporal_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/temporal.py)
+install(FILES observatory/temporal.py DESTINATION bin)

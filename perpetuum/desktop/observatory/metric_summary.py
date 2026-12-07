@@ -1,6 +1,7 @@
 """Extract bounded host and per-device metrics from accepted snapshots."""
 import re
 from statistics_core import summarize
+from temporal import temporal_summary
 
 HOST = {"host_cpu_utilization_percent": 100, "host_memory_available_bytes": (1 << 64)-1,
         "filesystem_available_bytes": (1 << 64)-1, "affinity_cpus": (1 << 64)-1,
@@ -11,16 +12,22 @@ GPU = {"gpu_busy_percent": 100, "reported_vram_bytes": (1 << 64)-1,
 def mapping(value):
     return value if isinstance(value, dict) else {}
 
-def metrics(rows, fields):
+def metrics(rows, fields, stamps):
     def valid(row, key, limit):
         v = row.get(key)
         return v if type(v) in (int, float) and 0 <= v <= limit else None
-    return {key: summarize(valid(row, key, limit) for row in rows)
-            for key, limit in fields.items()}
+    result = {}
+    for key, limit in fields.items():
+        values = [valid(row, key, limit) for row in rows]
+        result[key] = summarize(values)
+        result[key].update(temporal_summary(zip(stamps, values)))
+    return result
 
 def summarize_records(records):
     if len(records) > 4096:
         raise ValueError("too many records")
+    stamps = [mapping(record).get("monotonic_ns") for record in records]
+    temporal_summary((stamp, None) for stamp in stamps)
     hosts = []
     devices = []
     identities = set()
@@ -41,6 +48,6 @@ def summarize_records(records):
                 if len(identities) > 256:
                     raise ValueError("too many GPU identities")
         devices.append(row)
-    return {"host": metrics(hosts, HOST),
-            "gpu": {address: metrics([row.get(address, {}) for row in devices], GPU)
+    return {"host": metrics(hosts, HOST, stamps),
+            "gpu": {address: metrics([row.get(address, {}) for row in devices], GPU, stamps)
                     for address in sorted(identities)}}
