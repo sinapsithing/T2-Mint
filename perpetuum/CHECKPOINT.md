@@ -1,6 +1,6 @@
 # DIOE sequential build
-DIOE.008A: all ten CI workflows passed on 43fc99de67278ac20f1ae8330a5e52cca901860f.
-DIOE.008B: visible cgroup v2 memory accounting prototype and synthetic tests committed; CI pending.
-Next: process and mount discovery, CPU quota and GPU inventory after CI passes.
-Limitations: explicit trusted paths, visible ancestors only, no allocation or physical host operations.
-Rollback: revert DIOE.008B commit.
+DIOE.008B: all ten CI workflows passed on fb672aa5883c8eae7ae39754bf59471fad16da8c.
+DIOE.008C: PCI display inventory and synthetic GPU tests committed; CI pending.
+Next: automatic cgroup discovery and CPU quota, then resource admission.
+Limitations: no actual GPU compute validation, free VRAM, allocation, or physical host operations.
+Rollback: revert DIOE.008C commit.
