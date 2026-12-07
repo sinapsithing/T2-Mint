@@ -25,6 +25,7 @@ def sample_session(collect, count, interval_ms, clock=time.monotonic_ns, sleep=t
 def main():
     from snapshot import snapshot
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--summary", action="store_true")
     parser.add_argument("--count", type=int, default=10)
     parser.add_argument("--interval-ms", type=int, default=1000)
     args = parser.parse_args()
@@ -34,6 +35,9 @@ def main():
                                 args.count, args.interval_ms)
     except ValueError as exc:
         parser.error(str(exc))
+    if args.summary:
+        from metric_summary import summarize_records
+        result["summary"] = summarize_records(result["records"])
     print(json.dumps(result, allow_nan=False))
 
 if __name__ == "__main__":
