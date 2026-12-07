@@ -1,0 +1,2 @@
+# Exponential resource statistics
+Sample-index EWMA and exponentially weighted population variance, initialized from the first observation. Default alpha 0.1 is configurable. Missing metrics are skipped independently; zero is a valid observation. History replay is O(N), streaming update O(1). Statistics use double and are approximate, not consensus arithmetic. No time normalization, confidence intervals, scope attestation, forecasting validation or allocation authority. Untrusted observations are advisory only.
