@@ -45,3 +45,4 @@ install(FILES observatory/anomaly.py observatory/entropy.py observatory/regime.p
 add_test(NAME desktop_segment_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/segment.py)
 add_test(NAME desktop_persistence_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/persistence.py)
 add_test(NAME desktop_retention_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/retention.py)
+add_test(NAME desktop_inventory_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/inventory.py)
