@@ -46,3 +46,4 @@ add_test(NAME desktop_segment_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CUR
 add_test(NAME desktop_persistence_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/persistence.py)
 add_test(NAME desktop_retention_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/retention.py)
 add_test(NAME desktop_inventory_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/inventory.py)
+add_test(NAME desktop_recovery_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/recovery.py)
