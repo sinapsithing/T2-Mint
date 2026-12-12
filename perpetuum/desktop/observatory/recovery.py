@@ -21,13 +21,14 @@ def inspect_pending(directory):
                     status = "unreadable"
                     try:
                         fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC, dir_fd=root)
-                        with os.fdopen(fd, "rb") as stream:
-                            before = os.fstat(stream.fileno())
+                        try:
+                            before = os.fstat(fd)
                             if not stat.S_ISREG(before.st_mode) or not 0 < before.st_size <= MAX_FILE:
                                 status = "invalid_file"
                             else:
-                                data = stream.read(MAX_FILE+1)
-                                after = os.fstat(stream.fileno())
+                                with os.fdopen(fd, "rb", closefd=False) as stream:
+                                    data = stream.read(MAX_FILE+1)
+                                after = os.fstat(fd)
                                 if len(data) != before.st_size or (before.st_size, before.st_mtime_ns, before.st_ctime_ns) != (after.st_size, after.st_mtime_ns, after.st_ctime_ns):
                                     status = "changed"
                                 else:
@@ -37,6 +38,8 @@ def inspect_pending(directory):
                                         status = "corrupt"
                                     else:
                                         status = "valid_pending"
+                        finally:
+                            os.close(fd)
                     except OSError:
                         status = "unreadable"
                 results.append({"name": name, "status": status})
