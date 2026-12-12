@@ -1,0 +1,16 @@
+name: Integration checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y nlohmann-json3-dev libssl-dev python3
+      - run: cmake -S perpetuum -B /tmp/dioe-integrated
+      - run: cmake --build /tmp/dioe-integrated --parallel 2
+      - run: ctest --test-dir /tmp/dioe-integrated --output-on-failure --no-tests=error
+      - run: python3 perpetuum/release/verify_manifest.py

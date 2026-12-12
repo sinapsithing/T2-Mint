@@ -1,0 +1,16 @@
+name: Virtual node checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd perpetuum/image-builder/vm
+          bash -n dioe-vm.sh preflight-macos.sh
+          python3 -m unittest discover -s tests -v
+          python3 node.py reclaim-plan

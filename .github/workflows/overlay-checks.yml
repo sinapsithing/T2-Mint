@@ -1,0 +1,59 @@
+name: Overlay checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y nlohmann-json3-dev python3-jsonschema libssl-dev xorriso squashfs-tools
+      - run: cmake -S perpetuum/overlay -B /tmp/dioe-build
+      - run: cmake --build /tmp/dioe-build
+      - run: ctest --test-dir /tmp/dioe-build --output-on-failure
+      - run: python3 -m jsonschema -i perpetuum/overlay/manifest.json perpetuum/overlay/manifest.schema.json
+
+      - run: cmake -S perpetuum/image-builder -B /tmp/dioe-image-build
+      - run: cmake --build /tmp/dioe-image-build
+      - run: ctest --test-dir /tmp/dioe-image-build --output-on-failure
+
+      - name: RootFS extraction fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture=$(mktemp -d)
+          mkdir -p "$fixture/input" "$fixture/iso/casper" "$fixture/work"
+          printf 'dioe fixture\n' > "$fixture/input/probe.txt"
+          mksquashfs "$fixture/input" "$fixture/iso/casper/filesystem.squashfs" -noappend -processors 2
+          xorriso -as mkisofs -o "$fixture/source.iso" "$fixture/iso"
+          digest=$(sha256sum "$fixture/source.iso" | cut -d ' ' -f 1)
+          python3 perpetuum/image-builder/extract_rootfs.py /tmp/dioe-image-build/dioe-image "$fixture/source.iso" "$digest" "$fixture/work" --extract
+          cmp "$fixture/input/probe.txt" "$fixture/work/rootfs/probe.txt"
+          test "$(sha256sum "$fixture/source.iso" | cut -d ' ' -f 1)" = "$digest"
+          python3 perpetuum/image-builder/stage_overlay.py "$fixture/work/rootfs"
+          test ! -e "$fixture/work/rootfs/etc/perpetuum/dioe.json"
+          python3 perpetuum/image-builder/stage_overlay.py "$fixture/work/rootfs" --stage
+          python3 perpetuum/image-builder/stage_overlay.py "$fixture/work/rootfs" --stage
+          test -f "$fixture/work/rootfs/etc/perpetuum/dioe.json"
+          cmp "$fixture/input/probe.txt" "$fixture/work/rootfs/probe.txt"
+          printf 'conflict' > "$fixture/work/rootfs/etc/perpetuum/dioe.json"
+          if python3 perpetuum/image-builder/stage_overlay.py "$fixture/work/rootfs" --stage; then exit 1; fi
+          test "$(cat "$fixture/work/rootfs/etc/perpetuum/dioe.json")" = conflict
+          mkdir "$fixture/assembly"
+          python3 perpetuum/image-builder/assemble_iso.py /tmp/dioe-image-build/dioe-image "$fixture/source.iso" "$digest" "$fixture/assembly" --assemble
+          xorriso -osirrox on -indev "$fixture/assembly/perpetuum-dioe-0.1-dev-amd64.iso" -extract /casper/filesystem.squashfs "$fixture/rebuilt.squashfs"
+          unsquashfs -processors 2 -d "$fixture/rebuilt" "$fixture/rebuilt.squashfs"
+          cmp "$fixture/input/probe.txt" "$fixture/rebuilt/probe.txt"
+          test -f "$fixture/rebuilt/perpetuum-dev/etc/perpetuum/dioe.json"
+          test "$(sha256sum "$fixture/source.iso" | cut -d ' ' -f 1)" = "$digest"
+          candidate="$fixture/assembly/perpetuum-dioe-0.1-dev-amd64.iso"
+          candidate_digest=$(sha256sum "$candidate" | cut -d ' ' -f 1)
+          rc=0
+          python3 perpetuum/image-builder/verify_boot.py "$candidate" --expected-sha256 "$candidate_digest" > "$fixture/boot-report.json" || rc=$?
+          test "$rc" = 3
+          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert not r["efi_entry_present"] and not r["release_ready"]' "$fixture/boot-report.json"
+          rc=0
+          python3 perpetuum/image-builder/verify_boot.py "$candidate" --expected-sha256 invalid || rc=$?
+          test "$rc" = 2

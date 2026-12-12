@@ -1,0 +1,2 @@
+# DIOE.009A Desktop session discovery
+Build with CMake and C++20. Run dioe-session to classify the current environment as headless, mate-x11, mate-wayland or other. This is read-only environment inspection, not proof of a functioning display server or authenticated session. No MATE packages, settings changes, autostart, display connections, AI or privileged operations are required. The next step is a read-only resource observatory.

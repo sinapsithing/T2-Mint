@@ -1,0 +1,2 @@
+# DIOE.007 lifecycle service
+This executable is a lifecycle anchor, not yet a worker manager. It supports version reporting, invalid-argument rejection and graceful SIGTERM/SIGINT shutdown. The systemd unit is an opt-in deployment template, not installed or enabled by the build. Its dynamic user and resource restrictions intentionally exclude networking and physical devices. Install prefix must match ExecStart before deployment. No worker discovery, readiness protocol, IPC or persistence is connected yet.

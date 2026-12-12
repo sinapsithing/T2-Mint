@@ -1,0 +1,14 @@
+name: Service checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  services:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S perpetuum/services -B /tmp/dioe-services
+      - run: cmake --build /tmp/dioe-services
+      - run: ctest --test-dir /tmp/dioe-services --output-on-failure

@@ -1,0 +1,6 @@
+Host dioe-node-001
+    HostName 127.0.0.1
+    Port 2222
+    User mint
+    IdentitiesOnly yes
+    StrictHostKeyChecking ask

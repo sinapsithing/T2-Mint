@@ -1,0 +1,34 @@
+{
+  "folders": [
+    {
+      "path": "../communication"
+    },
+    {
+      "path": "../builder"
+    },
+    {
+      "path": "../image-builder"
+    },
+    {
+      "path": "../state"
+    },
+    {
+      "path": "../intelligence"
+    },
+    {
+      "path": "../overlay"
+    },
+    {
+      "path": "../services"
+    },
+    {
+      "path": "../resources"
+    },
+    {
+      "path": "../desktop"
+    }
+  ],
+  "settings": {
+    "cmake.configureOnOpen": false
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "layout": "in-tree bootstrap; external repositories not provisioned",
+  "modules": [
+    {
+      "id": "communication",
+      "path": "communication",
+      "dependencies": []
+    },
+    {
+      "id": "builder",
+      "path": "builder",
+      "dependencies": []
+    },
+    {
+      "id": "image-builder",
+      "path": "image-builder",
+      "dependencies": []
+    },
+    {
+      "id": "state",
+      "path": "state",
+      "dependencies": []
+    },
+    {
+      "id": "intelligence",
+      "path": "intelligence",
+      "dependencies": []
+    },
+    {
+      "id": "overlay",
+      "path": "overlay",
+      "dependencies": []
+    },
+    {
+      "id": "services",
+      "path": "services",
+      "dependencies": []
+    },
+    {
+      "id": "resources",
+      "path": "resources",
+      "dependencies": []
+    },
+    {
+      "id": "desktop",
+      "path": "desktop",
+      "dependencies": []
+    }
+  ]
+}

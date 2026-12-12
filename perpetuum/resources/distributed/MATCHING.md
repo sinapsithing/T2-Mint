@@ -1,0 +1,2 @@
+# Advisory resource matching
+Match a nonempty four-dimensional request against unexpired resource publications. Every requested dimension must be known and sufficient on the same node. Zero request dimensions are ignored. Results are ordered by node ID, not performance or cost. No aggregation across nodes, reservations, authentication, remote freshness guarantees, or dispatch. Publication storage remains a single-owner in-memory adjunct to the communication registry; identity and liveness reconciliation are not yet integrated.

@@ -1,0 +1,2 @@
+# Linux PSI baseline
+Read-only host-visible CPU, memory and IO pressure from procfs. Parse some/full rows independently; missing full is preserved as unknown, including CPU. Percent averages and cumulative microseconds are not utilization. Advisory per-metric avg10 thresholds default to 10 and 30 percent; these are configurable engineering placeholders, not calibrated safety limits. No global classification, cgroup scope attestation, synchronized sampling, history fusion, enforcement or admission authority.

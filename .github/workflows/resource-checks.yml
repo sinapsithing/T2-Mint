@@ -1,0 +1,14 @@
+name: Resource checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resources:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S perpetuum/resources -B /tmp/dioe-resources
+      - run: cmake --build /tmp/dioe-resources
+      - run: ctest --test-dir /tmp/dioe-resources --output-on-failure

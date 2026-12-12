@@ -1,0 +1,2 @@
+# Resource history
+Fixed-capacity single-owner ring buffer with O(1) insertion and chronological indexed copies. Positive increasing sequences and nondecreasing local monotonic timestamps are required. Missing metrics and scope flags are preserved. No heap allocation by the buffer, persistence, synchronization, timestamp authentication or admission authorization. History is advisory; no automatic collector wiring yet.

@@ -1,0 +1,2 @@
+# Host memory collector
+Read-only Linux /proc/meminfo collector with strict MemAvailable parsing, checked KiB-to-byte conversion and monotonic collection interval. Use the start time as the conservative measurement timestamp. Host-only samples never assert trusted scope and cannot authorize admission. The test requires readable Linux procfs. Cgroup collection and namespace verification remain separate work; no live publication, background polling or physical allocation.

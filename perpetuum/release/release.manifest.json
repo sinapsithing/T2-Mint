@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "version": "0.1-dev",
+  "channel": "development",
+  "modules": [
+    "communication",
+    "builder",
+    "state",
+    "intelligence",
+    "overlay",
+    "image-builder",
+    "services",
+    "resources"
+  ],
+  "ai_required": false,
+  "boot_verified": false,
+  "hardware_certified": false,
+  "release_ready": false
+}

@@ -1,0 +1,2 @@
+# Combined snapshot
+Installed dioe-snapshot is a Python entry point alongside dioe-observatory and its shared GPU discovery module. It runs the sibling executable without a shell, with a five-second timeout, and reads PCI telemetry. Host and GPU failures are independently represented by null. Empty device lists are distinct from unavailable inventory. Observations are sequential, not atomic. No allocation, GPU compute validation, graphical panel or persistent history.

@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(dioe_development LANGUAGES CXX)
+enable_testing()
+foreach(module IN ITEMS communication builder state intelligence overlay image-builder services resources desktop)
+    add_subdirectory(${module})
+endforeach()

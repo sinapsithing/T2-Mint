@@ -1,0 +1,2 @@
+# Aggregate CPU sampling
+Read the first aggregate cpu row in Linux /proc/stat. Require eight unsigned counters; guest counters are excluded from summation because they are already counted in user and nice. Busy excludes idle and iowait, includes steal. Counter decreases and zero total delta return unknown. Wide floating accumulation avoids integer sum overflow. This is host aggregate activity, not process affinity utilization, cgroup quota or admission evidence. No sampling timer, per-core history or GUI integration yet.

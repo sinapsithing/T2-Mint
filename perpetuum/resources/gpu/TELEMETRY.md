@@ -1,0 +1,2 @@
+# Read-only GPU telemetry
+PCI display inventory exposes optional driver-reported VRAM total, used and GPU busy percentage. Derived available VRAM is total minus used only when both counters are known and consistent. Reads are non-atomic and do not establish allocation capacity. Missing attributes are null, including on unsupported Intel/NVIDIA drivers. No backend probing, driver installation or compute authorization. Existing schema 1 gains additive fields.
